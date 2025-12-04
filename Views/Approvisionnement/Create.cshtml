@@ -1,0 +1,63 @@
+@model Models.ApprovisionnementCreateViewModel
+@{
+    ViewData["Title"] = "Nouvel Approvisionnement";
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Nouvel approvisionnement</h2>
+        <a href="@Url.Action("Index", "Approvisionnement")" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-1"></i> Retour à la liste
+        </a>
+    </div>
+
+    <form asp-action="Create" method="post">
+        <div class="card p-4 shadow-sm mb-4">
+            <div class="row g-4">
+                <div class="col-md-6 border-end">
+                    <h5 class="text-primary mb-3">Informations générales</h5>
+                    <div class="mb-3">
+                        <label asp-for="DateApprovisionnement" class="form-label"></label>
+                        <input asp-for="DateApprovisionnement" type="date" class="form-control" value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Fournisseur" class="form-label"></label>
+                        <input asp-for="Fournisseur" class="form-control" placeholder="Fournisseur" />
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Reference" class="form-label"></label>
+                        <input asp-for="Reference" class="form-control" placeholder="Référence" />
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <h5 class="text-primary mb-3">Détails de l'approvisionnement</h5>
+
+                    @for (int i = 0; i < Model.Articles.Count; i++)
+                    {
+                        <div class="row g-3 border p-3 mb-2">
+                            <div class="col-12">
+                                <label asp-for="Articles[@i].NomArticle" class="form-label">Article</label>
+                                <input asp-for="Articles[@i].NomArticle" class="form-control" placeholder="Nom de l'article" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Articles[@i].Quantite" class="form-label">Quantité</label>
+                                <input asp-for="Articles[@i].Quantite" class="form-control" type="number" min="1" value="1" />
+                            </div>
+                            <div class="col-md-4">
+                                <label asp-for="Articles[@i].PrixUnitaire" class="form-label">Prix unitaire</label>
+                                <input asp-for="Articles[@i].PrixUnitaire" class="form-control" type="number" min="0" value="0" />
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">Montant</label>
+                                <input class="form-control" type="text" value="@Model.Articles[i].Montant" disabled />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-success mt-3">Enregistrer l'approvisionnement</button>
+        </div>
+    </form>
+</div>
